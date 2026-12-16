@@ -1,0 +1,152 @@
+
+/* Apresentação */
+
+.sobre {
+    padding-top: 65px;
+    padding-bottom: 60px;
+}
+
+.sobre-apresentacao {
+    margin-bottom: 60px;
+}
+
+.sobre-identificacao {
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--cor-destaque);
+    margin-bottom: 20px;
+}
+
+.sobre-apresentacao h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.sobre-descricao {
+    font-size: 17px;
+    color: var(--cor-texto-secundario);
+    line-height: 1.7;
+}
+
+/* Conteúdo */
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 80px;
+}
+
+/* Trajetória */
+
+.sobre-trajetoria h2 {
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 28px;
+}
+
+.sobre-trajetoria p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 22px;
+}
+
+.sobre-botao {
+    width: fit-content;
+    margin-top: 12px;
+}
+
+/* Formação */
+
+.sobre-formacao {
+    padding: 35px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-grande);
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.sobre-formacao:hover {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 25px rgba(181, 138, 255, 0.08);
+}
+
+.sobre-formacao h2 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 24px;
+}
+
+.formacao-status {
+    display: inline-block;
+    padding: 7px 14px;
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    color: var(--cor-destaque);
+    background-color: var(--cor-selecao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+}
+
+.formacao-divisoria {
+    height: 1px;
+    background-color: var(--cor-borda);
+    margin: 32px 0;
+}
+
+.formacao-descricao {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--cor-texto-secundario);
+}
+
+/* Rodapé */
+
+.pagina-sobre .rodape {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+/* Telas menores */
+
+@media (max-width: 1000px) {
+    .sobre-conteudo {
+        gap: 35px;
+    }
+
+    .sobre-formacao {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sobre {
+        padding-top: 35px;
+        padding-bottom: 40px;
+    }
+
+    .sobre-apresentacao {
+        margin-bottom: 35px;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .sobre-trajetoria h2 {
+        font-size: 30px;
+    }
+
+    .sobre-formacao h2 {
+        font-size: 24px;
+    }
+}

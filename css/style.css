@@ -1,0 +1,685 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+/* Variáveis */
+
+:root {
+    /* Cores */
+
+    --cor-fundo: #111116;
+    --cor-texto: #F6F4FA;
+    --cor-texto-secundario: #AAA7BA;
+    --cor-destaque: #B58AFF;
+    --cor-destaque-claro: #E1CFFF;
+    --cor-superficie: #1A1A22;
+    --cor-etiqueta: #22222D;
+    --cor-selecao: #2B203D;
+    --cor-borda: #34313F;
+    /* Fontes */
+
+    --fonte-principal: 'Inter', sans-serif;
+    --fonte-mono: 'IBM Plex Mono', monospace;
+    /* Dimensões */
+
+    --largura-container: 1280px;
+    --margem-lateral: 80px;
+    /* Bordas */
+
+    --radius-pequeno: 4px;
+    --radius-medio: 10px;
+    --radius-grande: 12px;
+    /* Transições */
+
+    --transicao-rapida: 0.2s ease;
+    --transicao-padrao: 0.3s ease;
+}
+
+/* Configurações gerais */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-principal);
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1;
+}
+
+/* Container */
+.container {
+    width: calc(100% - 2 * clamp(20px, 5.56vw, var(--margem-lateral)));
+    max-width: var(--largura-container);
+    margin-inline: auto;
+}
+
+/* Cabeçalho */
+.cabecalho-conteudo {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    align-items: center;
+    height: 100px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: 10px;
+    color: var(--cor-texto);
+}
+
+.logo-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 20px;
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+    border-radius: 1px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.logo-texto {
+    font-family: var(--fonte-mono);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 15px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: var(--fonte-mono);
+    color: var(--cor-texto-secundario);
+    border-radius: var(--radius-medio);
+    transition:
+        color var(--transicao-padrao),
+        background-color var(--transicao-padrao);
+}
+
+.menu a:hover {
+    color: var(--cor-destaque-claro);
+    background-color: var(--cor-superficie);
+}
+
+.menu a.ativo {
+    color: var(--cor-destaque-claro);
+    background-color: var(--cor-selecao);
+}
+
+/* Apresentação */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.hero-conteudo {
+    padding-top: 53px;
+    min-width: 0;
+}
+
+.hero-identificacao {
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    line-height: 1.35;
+    color: var(--cor-destaque);
+    margin-bottom: 30px;
+}
+
+.hero-titulo {
+    font-family: var(--fonte-principal);
+    font-size: clamp(36px, 4.45vw, 64px);
+    font-weight: 600;
+    line-height: 1.1875;
+    letter-spacing: 0;
+    color: var(--cor-texto);
+    margin-bottom: 30px;
+}
+
+.hero-descricao {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 28px;
+    color: var(--cor-texto-secundario);
+    max-width: 520px;
+    margin-bottom: 49px;
+}
+
+/* Botões */
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 50px;
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    height: 50px;
+    padding: 0 20px;
+    border-radius: var(--radius-medio);
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+        background-color var(--transicao-padrao),
+        border-color var(--transicao-padrao),
+        transform var(--transicao-padrao),
+        box-shadow var(--transicao-padrao);
+}
+
+.botao-primario {
+    width: 200px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo);
+    border: 1px solid transparent;
+}
+
+.botao-secundario {
+    width: 140px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.botao-primario:hover {
+    background-color: var(--cor-destaque-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(181, 138, 255, 0.2);
+}
+
+.botao-secundario:hover {
+    border-color: var(--cor-destaque);
+    background-color: var(--cor-selecao);
+    transform: translateY(-3px);
+}
+
+/* Tecnologias */
+.hero-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-tags li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 19.8px;
+    background-color: var(--cor-etiqueta);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+/* Computador */
+.hero-computador {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+}
+
+.computador-cena {
+    position: relative;
+    width: 100%;
+    max-width: 567px;
+    aspect-ratio: 566.93 / 586.95;
+}
+
+.computador-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    aspect-ratio: 566.93 / 586.95;
+    overflow: visible;
+}
+
+/* Rodapé */
+.rodape {
+    padding: 0 0 15px;
+}
+
+.rodape-conteudo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.rodape-conteudo::before {
+    content: "";
+    position: center;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--cor-borda) 25%,
+        var(--cor-destaque) 50%,
+        var(--cor-borda) 75%,
+        transparent
+    );
+    opacity: 0.6;
+}
+
+.rodape-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+    transition: color var(--transicao-padrao);
+}
+
+.rodape-link i {
+    font-size: 22px;
+    transition: transform var(--transicao-padrao);
+}
+
+.rodape-link:hover,
+.rodape-link:focus-visible {
+    color: var(--cor-destaque);
+}
+
+.rodape-link:hover i {
+    transform: translateY(-3px);
+}
+
+
+/* Ajuste da página inicial em telas maiores */
+@media (min-width: 1000px) and (min-height: 600px) {
+    .pagina-inicial {
+        height: 100dvh;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .pagina-inicial > main {
+        min-height: 0;
+    }
+
+    .pagina-inicial .hero {
+        height: 100%;
+        align-items: center;
+        padding: 20px 0;
+    }
+
+    .pagina-inicial .hero-conteudo {
+        padding-top: 0;
+    }
+
+    .pagina-inicial .hero-titulo {
+        font-size: clamp(36px, min(4.45vw, 8.2vh), 64px);
+    }
+
+    .pagina-inicial .hero-computador {
+        height: 100%;
+        min-height: 0;
+        container-type: size;
+    }
+
+    .pagina-inicial .computador-cena {
+        width: min(100%, 567px, 92cqh);
+    }
+}
+
+@media (min-width: 1000px) and (max-height: 850px) {
+    .pagina-inicial .cabecalho-conteudo {
+        height: 80px;
+    }
+
+    .pagina-inicial .hero-identificacao,
+    .pagina-inicial .hero-titulo,
+    .pagina-inicial .hero-descricao,
+    .pagina-inicial .hero-acoes {
+        margin-bottom: clamp(14px, 2.5vh, 24px);
+    }
+}
+
+/* Telas menores */
+@media (max-width: 999px) {
+    .cabecalho-conteudo {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 0 10px;
+        height: 38px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 0;
+    }
+
+    .hero-conteudo {
+        padding-top: 0;
+    }
+
+    .hero-computador {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-titulo {
+        font-size: clamp(30px, 8.5vw, 36px);
+    }
+
+    .hero-descricao {
+        font-size: 15px;
+        line-height: 25px;
+        margin-bottom: 28px;
+    }
+
+    .hero-acoes {
+        margin-bottom: 28px;
+    }
+
+    .hero-tags li {
+        padding: 0 12px;
+    }
+}
+
+:where(.menu a, .botao, .logo, .rodape-link):focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+/* Ondas laterais */
+.pagina-inicial {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    --espaco-lateral: max(
+        clamp(20px, 5.56vw, var(--margem-lateral)),
+        calc((100vw - var(--largura-container)) / 2)
+    );
+    --largura-onda: min(28dvh, calc(var(--espaco-lateral) - 18px));
+}
+
+.pagina-inicial::before,
+.pagina-inicial::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    width: var(--largura-onda);
+    height: 100dvh;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+    background: linear-gradient(
+        180deg,
+        #7928ca 0%,
+        #a855f7 13%,
+        #b329eb 22%,
+        #f36acb 24%,
+        #b329eb 26%,
+        #7928ca 38%,
+        #7928ca 50%,
+        #a855f7 63%,
+        #b329eb 72%,
+        #f36acb 74%,
+        #b329eb 76%,
+        #7928ca 88%,
+        #7928ca 100%
+    );
+    background-size: 100% 200%;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 100% 100%;
+    animation: gradiente-onda 10s linear infinite;
+}
+
+/* Lado esquerdo */
+.pagina-inicial::before {
+    left: 0;
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20140%20480%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.05%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-95.00%2C-15.00%20C-5.00%2C25.00%2091.00%2C55.00%20108.00%2C84.00%20C114.00%2C115.00%2063.00%2C140.00%20-26.00%2C162.00%20C-52.00%2C170.00%20-60.00%2C185.00%20-75.00%2C200.00%22%2F%3E%3Cpath%20d%3D%22M-87.33%2C-17.67%20C0.00%2C22.67%2093.60%2C54.00%20108.13%2C84.00%20C113.13%2C117.87%2068.00%2C145.67%20-25.33%2C166.20%20C-51.60%2C173.60%20-60.07%2C188.33%20-75.00%2C203.07%22%2F%3E%3Cpath%20d%3D%22M-79.67%2C-20.33%20C5.00%2C20.33%2096.20%2C53.00%20108.27%2C84.00%20C112.27%2C120.73%2073.00%2C151.33%20-24.67%2C170.40%20C-51.20%2C177.20%20-60.13%2C191.67%20-75.00%2C206.13%22%2F%3E%3Cpath%20d%3D%22M-72.00%2C-23.00%20C10.00%2C18.00%2098.80%2C52.00%20108.40%2C84.00%20C111.40%2C123.60%2078.00%2C157.00%20-24.00%2C174.60%20C-50.80%2C180.80%20-60.20%2C195.00%20-75.00%2C209.20%22%2F%3E%3Cpath%20d%3D%22M-64.33%2C-25.67%20C15.00%2C15.67%20101.40%2C51.00%20108.53%2C84.00%20C110.53%2C126.47%2083.00%2C162.67%20-23.33%2C178.80%20C-50.40%2C184.40%20-60.27%2C198.33%20-75.00%2C212.27%22%2F%3E%3Cpath%20d%3D%22M-56.67%2C-28.33%20C20.00%2C13.33%20104.00%2C50.00%20108.67%2C84.00%20C109.67%2C129.33%2088.00%2C168.33%20-22.67%2C183.00%20C-50.00%2C188.00%20-60.33%2C201.67%20-75.00%2C215.33%22%2F%3E%3Cpath%20d%3D%22M-49.00%2C-31.00%20C25.00%2C11.00%20106.60%2C49.00%20108.80%2C84.00%20C108.80%2C132.20%2093.00%2C174.00%20-22.00%2C187.20%20C-49.60%2C191.60%20-60.40%2C205.00%20-75.00%2C218.40%22%2F%3E%3Cpath%20d%3D%22M-41.33%2C-33.67%20C30.00%2C8.67%20109.20%2C48.00%20108.93%2C84.00%20C107.93%2C135.07%2098.00%2C179.67%20-21.33%2C191.40%20C-49.20%2C195.20%20-60.47%2C208.33%20-75.00%2C221.47%22%2F%3E%3Cpath%20d%3D%22M-33.67%2C-36.33%20C35.00%2C6.33%20111.80%2C47.00%20109.07%2C84.00%20C107.07%2C137.93%20103.00%2C185.33%20-20.67%2C195.60%20C-48.80%2C198.80%20-60.53%2C211.67%20-75.00%2C224.53%22%2F%3E%3Cpath%20d%3D%22M-26.00%2C-39.00%20C40.00%2C4.00%20114.40%2C46.00%20109.20%2C84.00%20C106.20%2C140.80%20108.00%2C191.00%20-20.00%2C199.80%20C-48.40%2C202.40%20-60.60%2C215.00%20-75.00%2C227.60%22%2F%3E%3Cpath%20d%3D%22M-18.33%2C-41.67%20C45.00%2C1.67%20117.00%2C45.00%20109.33%2C84.00%20C105.33%2C143.67%20113.00%2C196.67%20-19.33%2C204.00%20C-48.00%2C206.00%20-60.67%2C218.33%20-75.00%2C230.67%22%2F%3E%3Cpath%20d%3D%22M-10.67%2C-44.33%20C50.00%2C-0.67%20119.60%2C44.00%20109.47%2C84.00%20C104.47%2C146.53%20118.00%2C202.33%20-18.67%2C208.20%20C-47.60%2C209.60%20-60.73%2C221.67%20-75.00%2C233.73%22%2F%3E%3Cpath%20d%3D%22M-3.00%2C-47.00%20C55.00%2C-3.00%20122.20%2C43.00%20109.60%2C84.00%20C103.60%2C149.40%20123.00%2C208.00%20-18.00%2C212.40%20C-47.20%2C213.20%20-60.80%2C225.00%20-75.00%2C236.80%22%2F%3E%3Cpath%20d%3D%22M4.67%2C-49.67%20C60.00%2C-5.33%20124.80%2C42.00%20109.73%2C84.00%20C102.73%2C152.27%20128.00%2C213.67%20-17.33%2C216.60%20C-46.80%2C216.80%20-60.87%2C228.33%20-75.00%2C239.87%22%2F%3E%3Cpath%20d%3D%22M12.33%2C-52.33%20C65.00%2C-7.67%20127.40%2C41.00%20109.87%2C84.00%20C101.87%2C155.13%20133.00%2C219.33%20-16.67%2C220.80%20C-46.40%2C220.40%20-60.93%2C231.67%20-75.00%2C242.93%22%2F%3E%3Cpath%20d%3D%22M20.00%2C-55.00%20C70.00%2C-10.00%20130.00%2C40.00%20110.00%2C84.00%20C101.00%2C158.00%20138.00%2C225.00%20-16.00%2C225.00%20C-46.00%2C224.00%20-61.00%2C235.00%20-75.00%2C246.00%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C249.00%20C-32.00%2C278.00%200.00%2C308.00%200.00%2C308.00%20C43.00%2C336.00%2055.00%2C390.00%20-12.00%2C480.00%20C-26.00%2C500.00%20-40.00%2C513.00%20-55.00%2C525.00%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C250.67%20C-32.00%2C278.73%200.00%2C308.00%200.00%2C308.00%20C47.40%2C335.67%2057.40%2C390.40%20-8.40%2C480.40%20C-22.47%2C500.73%20-36.60%2C513.73%20-51.60%2C525.87%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C252.33%20C-32.00%2C279.47%200.00%2C308.00%200.00%2C308.00%20C51.80%2C335.33%2059.80%2C390.80%20-4.80%2C480.80%20C-18.93%2C501.47%20-33.20%2C514.47%20-48.20%2C526.73%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C254.00%20C-32.00%2C280.20%200.00%2C308.00%200.00%2C308.00%20C56.20%2C335.00%2062.20%2C391.20%20-1.20%2C481.20%20C-15.40%2C502.20%20-29.80%2C515.20%20-44.80%2C527.60%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C255.67%20C-32.00%2C280.93%200.00%2C308.00%200.00%2C308.00%20C60.60%2C334.67%2064.60%2C391.60%202.40%2C481.60%20C-11.87%2C502.93%20-26.40%2C515.93%20-41.40%2C528.47%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C257.33%20C-32.00%2C281.67%200.00%2C308.00%200.00%2C308.00%20C65.00%2C334.33%2067.00%2C392.00%206.00%2C482.00%20C-8.33%2C503.67%20-23.00%2C516.67%20-38.00%2C529.33%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C259.00%20C-32.00%2C282.40%200.00%2C308.00%200.00%2C308.00%20C69.40%2C334.00%2069.40%2C392.40%209.60%2C482.40%20C-4.80%2C504.40%20-19.60%2C517.40%20-34.60%2C530.20%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C260.67%20C-32.00%2C283.13%200.00%2C308.00%200.00%2C308.00%20C73.80%2C333.67%2071.80%2C392.80%2013.20%2C482.80%20C-1.27%2C505.13%20-16.20%2C518.13%20-31.20%2C531.07%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C262.33%20C-32.00%2C283.87%200.00%2C308.00%200.00%2C308.00%20C78.20%2C333.33%2074.20%2C393.20%2016.80%2C483.20%20C2.27%2C505.87%20-12.80%2C518.87%20-27.80%2C531.93%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C264.00%20C-32.00%2C284.60%200.00%2C308.00%200.00%2C308.00%20C82.60%2C333.00%2076.60%2C393.60%2020.40%2C483.60%20C5.80%2C506.60%20-9.40%2C519.60%20-24.40%2C532.80%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C265.67%20C-32.00%2C285.33%200.00%2C308.00%200.00%2C308.00%20C87.00%2C332.67%2079.00%2C394.00%2024.00%2C484.00%20C9.33%2C507.33%20-6.00%2C520.33%20-21.00%2C533.67%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C267.33%20C-32.00%2C286.07%200.00%2C308.00%200.00%2C308.00%20C91.40%2C332.33%2081.40%2C394.40%2027.60%2C484.40%20C12.87%2C508.07%20-2.60%2C521.07%20-17.60%2C534.53%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C269.00%20C-32.00%2C286.80%200.00%2C308.00%200.00%2C308.00%20C95.80%2C332.00%2083.80%2C394.80%2031.20%2C484.80%20C16.40%2C508.80%200.80%2C521.80%20-14.20%2C535.40%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C270.67%20C-32.00%2C287.53%200.00%2C308.00%200.00%2C308.00%20C100.20%2C331.67%2086.20%2C395.20%2034.80%2C485.20%20C19.93%2C509.53%204.20%2C522.53%20-10.80%2C536.27%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C272.33%20C-32.00%2C288.27%200.00%2C308.00%200.00%2C308.00%20C104.60%2C331.33%2088.60%2C395.60%2038.40%2C485.60%20C23.47%2C510.27%207.60%2C523.27%20-7.40%2C537.13%22%2F%3E%3Cpath%20d%3D%22M-52.00%2C274.00%20C-32.00%2C289.00%200.00%2C308.00%200.00%2C308.00%20C109.00%2C331.00%2091.00%2C396.00%2042.00%2C486.00%20C27.00%2C511.00%2011.00%2C524.00%20-4.00%2C538.00%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+/* Lado direito */
+.pagina-inicial::after {
+    right: 0;
+    transform: scaleX(0);
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20140%20480%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.05%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M-32.00%2C-7.00%20C37.00%2C18.00%2047.00%2C45.00%2020.00%2C79.00%20C-5.00%2C118.00%20-26.00%2C146.00%20-49.00%2C171.00%20C-59.00%2C181.00%20-60.00%2C188.00%20-68.00%2C204.00%22%2F%3E%3Cpath%20d%3D%22M-29.80%2C-7.93%20C39.47%2C17.20%2045.93%2C45.87%2018.47%2C82.27%20C-5.60%2C120.27%20-26.07%2C147.80%20-48.80%2C172.73%20C-58.67%2C182.93%20-60.00%2C190.13%20-68.00%2C206.20%22%2F%3E%3Cpath%20d%3D%22M-27.60%2C-8.87%20C41.93%2C16.40%2044.87%2C46.73%2016.93%2C85.53%20C-6.20%2C122.53%20-26.13%2C149.60%20-48.60%2C174.47%20C-58.33%2C184.87%20-60.00%2C192.27%20-68.00%2C208.40%22%2F%3E%3Cpath%20d%3D%22M-25.40%2C-9.80%20C44.40%2C15.60%2043.80%2C47.60%2015.40%2C88.80%20C-6.80%2C124.80%20-26.20%2C151.40%20-48.40%2C176.20%20C-58.00%2C186.80%20-60.00%2C194.40%20-68.00%2C210.60%22%2F%3E%3Cpath%20d%3D%22M-23.20%2C-10.73%20C46.87%2C14.80%2042.73%2C48.47%2013.87%2C92.07%20C-7.40%2C127.07%20-26.27%2C153.20%20-48.20%2C177.93%20C-57.67%2C188.73%20-60.00%2C196.53%20-68.00%2C212.80%22%2F%3E%3Cpath%20d%3D%22M-21.00%2C-11.67%20C49.33%2C14.00%2041.67%2C49.33%2012.33%2C95.33%20C-8.00%2C129.33%20-26.33%2C155.00%20-48.00%2C179.67%20C-57.33%2C190.67%20-60.00%2C198.67%20-68.00%2C215.00%22%2F%3E%3Cpath%20d%3D%22M-18.80%2C-12.60%20C51.80%2C13.20%2040.60%2C50.20%2010.80%2C98.60%20C-8.60%2C131.60%20-26.40%2C156.80%20-47.80%2C181.40%20C-57.00%2C192.60%20-60.00%2C200.80%20-68.00%2C217.20%22%2F%3E%3Cpath%20d%3D%22M-16.60%2C-13.53%20C54.27%2C12.40%2039.53%2C51.07%209.27%2C101.87%20C-9.20%2C133.87%20-26.47%2C158.60%20-47.60%2C183.13%20C-56.67%2C194.53%20-60.00%2C202.93%20-68.00%2C219.40%22%2F%3E%3Cpath%20d%3D%22M-14.40%2C-14.47%20C56.73%2C11.60%2038.47%2C51.93%207.73%2C105.13%20C-9.80%2C136.13%20-26.53%2C160.40%20-47.40%2C184.87%20C-56.33%2C196.47%20-60.00%2C205.07%20-68.00%2C221.60%22%2F%3E%3Cpath%20d%3D%22M-12.20%2C-15.40%20C59.20%2C10.80%2037.40%2C52.80%206.20%2C108.40%20C-10.40%2C138.40%20-26.60%2C162.20%20-47.20%2C186.60%20C-56.00%2C198.40%20-60.00%2C207.20%20-68.00%2C223.80%22%2F%3E%3Cpath%20d%3D%22M-10.00%2C-16.33%20C61.67%2C10.00%2036.33%2C53.67%204.67%2C111.67%20C-11.00%2C140.67%20-26.67%2C164.00%20-47.00%2C188.33%20C-55.67%2C200.33%20-60.00%2C209.33%20-68.00%2C226.00%22%2F%3E%3Cpath%20d%3D%22M-7.80%2C-17.27%20C64.13%2C9.20%2035.27%2C54.53%203.13%2C114.93%20C-11.60%2C142.93%20-26.73%2C165.80%20-46.80%2C190.07%20C-55.33%2C202.27%20-60.00%2C211.47%20-68.00%2C228.20%22%2F%3E%3Cpath%20d%3D%22M-5.60%2C-18.20%20C66.60%2C8.40%2034.20%2C55.40%201.60%2C118.20%20C-12.20%2C145.20%20-26.80%2C167.60%20-46.60%2C191.80%20C-55.00%2C204.20%20-60.00%2C213.60%20-68.00%2C230.40%22%2F%3E%3Cpath%20d%3D%22M-3.40%2C-19.13%20C69.07%2C7.60%2033.13%2C56.27%200.07%2C121.47%20C-12.80%2C147.47%20-26.87%2C169.40%20-46.40%2C193.53%20C-54.67%2C206.13%20-60.00%2C215.73%20-68.00%2C232.60%22%2F%3E%3Cpath%20d%3D%22M-1.20%2C-20.07%20C71.53%2C6.80%2032.07%2C57.13%20-1.47%2C124.73%20C-13.40%2C149.73%20-26.93%2C171.20%20-46.20%2C195.27%20C-54.33%2C208.07%20-60.00%2C217.87%20-68.00%2C234.80%22%2F%3E%3Cpath%20d%3D%22M1.00%2C-21.00%20C74.00%2C6.00%2031.00%2C58.00%20-3.00%2C128.00%20C-14.00%2C152.00%20-27.00%2C173.00%20-46.00%2C197.00%20C-54.00%2C210.00%20-60.00%2C220.00%20-68.00%2C237.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C207.00%20C27.00%2C219.00%20120.00%2C220.00%20123.00%2C264.00%20C122.00%2C299.00%2071.00%2C322.00%2058.00%2C357.00%20C20.00%2C382.00%2010.00%2C445.00%2040.00%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C210.20%20C26.40%2C222.20%20118.20%2C222.40%20121.73%2C264.67%20C121.53%2C298.73%2069.20%2C321.93%2058.00%2C357.00%20C23.00%2C382.20%2012.33%2C445.33%2046.33%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C213.40%20C25.80%2C225.40%20116.40%2C224.80%20120.47%2C265.33%20C121.07%2C298.47%2067.40%2C321.87%2058.00%2C357.00%20C26.00%2C382.40%2014.67%2C445.67%2052.67%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C216.60%20C25.20%2C228.60%20114.60%2C227.20%20119.20%2C266.00%20C120.60%2C298.20%2065.60%2C321.80%2058.00%2C357.00%20C29.00%2C382.60%2017.00%2C446.00%2059.00%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C219.80%20C24.60%2C231.80%20112.80%2C229.60%20117.93%2C266.67%20C120.13%2C297.93%2063.80%2C321.73%2058.00%2C357.00%20C32.00%2C382.80%2019.33%2C446.33%2065.33%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C223.00%20C24.00%2C235.00%20111.00%2C232.00%20116.67%2C267.33%20C119.67%2C297.67%2062.00%2C321.67%2058.00%2C357.00%20C35.00%2C383.00%2021.67%2C446.67%2071.67%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C226.20%20C23.40%2C238.20%20109.20%2C234.40%20115.40%2C268.00%20C119.20%2C297.40%2060.20%2C321.60%2058.00%2C357.00%20C38.00%2C383.20%2024.00%2C447.00%2078.00%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C229.40%20C22.80%2C241.40%20107.40%2C236.80%20114.13%2C268.67%20C118.73%2C297.13%2058.40%2C321.53%2058.00%2C357.00%20C41.00%2C383.40%2026.33%2C447.33%2084.33%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C232.60%20C22.20%2C244.60%20105.60%2C239.20%20112.87%2C269.33%20C118.27%2C296.87%2056.60%2C321.47%2058.00%2C357.00%20C44.00%2C383.60%2028.67%2C447.67%2090.67%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C235.80%20C21.60%2C247.80%20103.80%2C241.60%20111.60%2C270.00%20C117.80%2C296.60%2054.80%2C321.40%2058.00%2C357.00%20C47.00%2C383.80%2031.00%2C448.00%2097.00%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C239.00%20C21.00%2C251.00%20102.00%2C244.00%20110.33%2C270.67%20C117.33%2C296.33%2053.00%2C321.33%2058.00%2C357.00%20C50.00%2C384.00%2033.33%2C448.33%20103.33%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C242.20%20C20.40%2C254.20%20100.20%2C246.40%20109.07%2C271.33%20C116.87%2C296.07%2051.20%2C321.27%2058.00%2C357.00%20C53.00%2C384.20%2035.67%2C448.67%20109.67%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C245.40%20C19.80%2C257.40%2098.40%2C248.80%20107.80%2C272.00%20C116.40%2C295.80%2049.40%2C321.20%2058.00%2C357.00%20C56.00%2C384.40%2038.00%2C449.00%20116.00%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C248.60%20C19.20%2C260.60%2096.60%2C251.20%20106.53%2C272.67%20C115.93%2C295.53%2047.60%2C321.13%2058.00%2C357.00%20C59.00%2C384.60%2040.33%2C449.33%20122.33%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C251.80%20C18.60%2C263.80%2094.80%2C253.60%20105.27%2C273.33%20C115.47%2C295.27%2045.80%2C321.07%2058.00%2C357.00%20C62.00%2C384.80%2042.67%2C449.67%20128.67%2C505.00%22%2F%3E%3Cpath%20d%3D%22M-55.00%2C255.00%20C18.00%2C267.00%2093.00%2C256.00%20104.00%2C274.00%20C115.00%2C295.00%2044.00%2C321.00%2058.00%2C357.00%20C65.00%2C385.00%2045.00%2C450.00%20135.00%2C505.00%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    animation-delay: -5s;
+}
+
+.pagina-inicial > header,
+.pagina-inicial > main,
+.pagina-inicial > footer {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes gradiente-onda {
+    from { background-position: 0% 0%; }
+    to { background-position: 0% 100%; }
+}
+
+@media (max-width: 1400px) {
+    .pagina-inicial::before,
+    .pagina-inicial::after {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 1100px) {
+    .pagina-inicial::before,
+    .pagina-inicial::after {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-inicial::before,
+    .pagina-inicial::after {
+        animation: none;
+        background-position: 0% 50%;
+    }
+}
+
+/* Código decorativo lateral */
+
+.decoracao-codigo {
+    position: fixed;
+    top: 0;
+    right: -15px;
+    width: 220px;
+    height: 100dvh;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 12px;
+
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+
+    mask-image: linear-gradient(
+        to left,
+        #000 45%,
+        transparent 100%
+    );
+}
+
+.decoracao-codigo-direita {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.decoracao-codigo span {
+    display: block;
+    flex-shrink: 0;
+
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #6328A8 0%,
+        #9355D9 15%,
+        #B58AFF 22%,
+        #E56ACB 25%,
+        #B58AFF 28%,
+        #9355D9 38%,
+        #6328A8 50%
+    );
+
+    background-size: 200% 100%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    opacity: 0.80;
+
+    animation: fluxo-codigo 10s linear infinite;
+}
+
+/* Distribuição dos códigos */
+
+.decoracao-codigo span:nth-child(2n) {
+    margin-right: 20px;
+    animation-delay: -2s;
+}
+
+.decoracao-codigo span:nth-child(3n) {
+    margin-right: 30px;
+    animation-delay: -4s;
+}
+
+.decoracao-codigo span:nth-child(4n) {
+    margin-right: 20px;
+    opacity: 0.2;
+}
+
+.decoracao-codigo span:nth-child(5n) {
+    margin-right: 20px;
+    animation-delay: -6s;
+}
+
+/* Movimento do gradiente */
+
+@keyframes fluxo-codigo {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+/* Telas menores */
+
+@media (max-width: 1400px) {
+    .decoracao-codigo {
+        width: 150px;
+    }
+
+    .decoracao-codigo span {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .decoracao-codigo {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .decoracao-codigo span {
+        animation: none;
+    }
+}

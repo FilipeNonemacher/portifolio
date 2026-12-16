@@ -1,0 +1,353 @@
+
+/* Apresentação */
+
+.contato {
+    padding-top: 65px;
+    padding-bottom: 60px;
+}
+
+.contato-introducao {
+    margin-bottom: 50px;
+}
+
+.contato-etiqueta {
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.7px;
+    color: var(--cor-destaque);
+}
+
+.contato-introducao h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.contato-descricao {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--cor-texto-secundario);
+}
+
+/* Organização das colunas */
+
+.contato-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: start;
+    gap: 80px;
+}
+
+/* Informações */
+
+.contato-informacoes {
+    min-width: 0;
+}
+
+.contato-informacoes h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.informacoes-descricao {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--cor-texto-secundario);
+    margin-bottom: 30px;
+}
+
+/* Cards */
+
+.contato-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 25px;
+    margin-bottom: 18px;
+
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-grande, 12px);
+
+    color: var(--cor-texto);
+    text-decoration: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contato-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background-color: var(--cor-selecao);
+    border-radius: var(--radius-medio);
+
+    font-size: 22px;
+    color: var(--cor-destaque);
+}
+
+.contato-card-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.contato-card-texto h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.contato-card-texto p {
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+    overflow-wrap: anywhere;
+}
+
+.contato-seta {
+    font-size: 22px;
+    color: var(--cor-destaque);
+    transition: transform 0.3s ease;
+}
+
+/* Animação dos cards */
+
+.contato-card:hover,
+.contato-card:focus-visible {
+    border-color: var(--cor-destaque);
+
+    box-shadow: 0 0 25px rgba(181, 138, 255, 0.10);
+
+    transform: translateY(-4px);
+}
+
+.contato-card:hover .contato-seta {
+    transform: translate(3px, -3px);
+}
+
+/* Formulário */
+
+.contato-formulario {
+    min-width: 0;
+    padding: 32px;
+
+    background-color: var(--cor-superficie);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-grande, 12px);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.contato-formulario:focus-within {
+    border-color: var(--cor-destaque);
+
+    box-shadow: 0 0 25px rgba(181, 138, 255, 0.08);
+}
+
+.contato-formulario h2 {
+    font-size: 28px;
+    font-weight: 600;
+
+    margin-top: 18px;
+    margin-bottom: 30px;
+}
+
+.contato-formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Campos */
+
+.formulario-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.formulario-campo label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cor-texto);
+}
+
+.formulario-campo input,
+.formulario-campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+
+    background-color: var(--cor-fundo);
+
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--radius-medio);
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    color: var(--cor-texto);
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.formulario-campo input::placeholder,
+.formulario-campo textarea::placeholder {
+    color: #777385;
+}
+
+.formulario-campo input:focus,
+.formulario-campo textarea:focus {
+    border-color: var(--cor-destaque);
+
+    box-shadow: 0 0 10px rgba(181, 138, 255, 0.12);
+}
+
+.formulario-campo textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Botão */
+
+.contato-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 16px;
+
+    background-color: var(--cor-destaque);
+
+    border: 0;
+    border-radius: var(--radius-medio);
+
+    color: var(--cor-fundo);
+
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contato-enviar:hover {
+    background-color: var(--cor-destaque-claro);
+
+    box-shadow: 0 0 20px rgba(181, 138, 255, 0.25);
+
+    transform: translateY(-2px);
+}
+
+.contato-enviar:active {
+    transform: translateY(0);
+}
+
+.contato-enviar:focus-visible,
+.contato-card:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 4px;
+}
+
+.formulario-aviso {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--cor-texto-secundario);
+}
+
+/* Rodapé */
+
+.pagina-contato .rodape {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+/* Telas menores */
+
+@media (max-width: 1100px) {
+
+    .contato-conteudo {
+        gap: 40px;
+    }
+
+    .contato-formulario {
+        padding: 25px;
+    }
+
+    .contato-card {
+        padding: 20px;
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 760px) {
+
+    .contato {
+        padding-top: 35px;
+        padding-bottom: 40px;
+    }
+
+    .contato-introducao {
+        margin-bottom: 35px;
+    }
+
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .contato-informacoes h2 {
+        font-size: 27px;
+    }
+
+    .contato-formulario h2 {
+        font-size: 24px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contato-card,
+    .contato-seta,
+    .contato-formulario,
+    .formulario-campo input,
+    .formulario-campo textarea,
+    .contato-enviar {
+        transition: none;
+    }
+
+    .contato-card:hover,
+    .contato-card:hover .contato-seta,
+    .contato-enviar:hover {
+        transform: none;
+    }
+
+}
